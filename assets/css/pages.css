@@ -1,0 +1,640 @@
+/* HealthCount - Page Specific Styles (Dark Powerlifting Theme) */
+
+/* ========================================
+   Main Page (index.html)
+   ======================================== */
+.main-page {
+    background-color: var(--bg-color);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-4xl) var(--spacing-xl);
+}
+
+.empty-state i {
+    font-size: var(--text-6xl);
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.3;
+}
+
+.empty-state h3 {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.empty-state p {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* ========================================
+   Register Page
+   ======================================== */
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-dark);
+    padding: var(--spacing-xl) var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.register-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/patterns/dark-pattern-bg.jpg');
+    background-size: cover;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.register-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+    box-shadow: var(--shadow-xl);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.register-header h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    color: var(--white);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+}
+
+.register-header p {
+    color: var(--text-muted);
+}
+
+.register-form .form-group:last-of-type {
+    margin-bottom: var(--spacing-xl);
+}
+
+.register-footer {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--border-color);
+}
+
+.register-footer a {
+    color: var(--primary-color);
+    font-weight: var(--font-semibold);
+}
+
+.register-footer a:hover {
+    color: var(--primary-light);
+}
+
+/* ========================================
+   Workout Input Page
+   ======================================== */
+.workout-input-page {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding-top: 80px;
+}
+
+.workout-input-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+}
+
+.page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-5xl);
+    font-weight: var(--font-black);
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--spacing-md);
+}
+
+.page-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+}
+
+.workout-form-card {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.form-section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+    margin-top: var(--spacing-2xl);
+}
+
+/* Exercise Type Selector */
+.exercise-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.exercise-type-option {
+    position: relative;
+}
+
+.exercise-type-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.exercise-type-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    background-color: var(--bg-elevated);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: center;
+}
+
+.exercise-type-label img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-sm);
+    filter: brightness(0.5);
+    transition: filter var(--transition-base);
+}
+
+.exercise-type-label span {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.exercise-type-option input[type="radio"]:checked + .exercise-type-label {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-red);
+}
+
+.exercise-type-option input[type="radio"]:checked + .exercise-type-label img {
+    filter: brightness(1) invert(1);
+}
+
+.exercise-type-option input[type="radio"]:checked + .exercise-type-label span {
+    color: var(--white);
+}
+
+/* ========================================
+   History Page
+   ======================================== */
+.history-page {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding-top: 80px;
+}
+
+.history-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+.history-controls {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.history-controls-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.filter-label {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+/* History Tabs */
+.history-tabs {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.history-tab {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: var(--font-bold);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.history-tab:hover {
+    color: var(--text-primary);
+}
+
+.history-tab.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Statistics Panel */
+.statistics-panel {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    margin-top: var(--spacing-xl);
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.chart-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+}
+
+.chart-card-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Workout List */
+.workout-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.workout-list-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--white);
+    text-transform: uppercase;
+}
+
+.workout-list-count {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* ========================================
+   Profile Page
+   ======================================== */
+.profile-page {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding-top: 80px;
+}
+
+.profile-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+.profile-header-section {
+    background: var(--gradient-dark);
+    border: 1px solid var(--border-color-light);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-3xl);
+    margin-bottom: var(--spacing-2xl);
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+    margin: 0 auto var(--spacing-lg);
+    background-color: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-red);
+}
+
+.profile-avatar i {
+    font-size: var(--text-6xl);
+    color: var(--primary-color);
+}
+
+.profile-name {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-sm);
+}
+
+.profile-email {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-lg);
+}
+
+.profile-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+}
+
+.profile-stat {
+    text-align: center;
+}
+
+.profile-stat-value {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-black);
+    color: var(--primary-color);
+}
+
+.profile-stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.profile-section {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.profile-section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Goals List */
+.goals-list {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.goal-item {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.goal-info h4 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--white);
+    margin-bottom: var(--spacing-xs);
+}
+
+.goal-info p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.goal-progress {
+    text-align: right;
+}
+
+.goal-percentage {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--primary-color);
+}
+
+.goal-progress-bar {
+    width: 150px;
+    height: 6px;
+    background-color: var(--bg-secondary);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: var(--spacing-sm);
+}
+
+.goal-progress-fill {
+    height: 100%;
+    background: var(--gradient-red);
+    transition: width var(--transition-slow);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    .register-container {
+        padding: var(--spacing-2xl) var(--spacing-lg);
+    }
+    
+    .page-title {
+        font-size: var(--text-3xl);
+    }
+    
+    .workout-form-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .exercise-type-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+    
+    .history-controls-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .history-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .chart-container {
+        height: 300px;
+    }
+    
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .workout-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+    
+    .profile-header-section {
+        padding: var(--spacing-2xl) var(--spacing-lg);
+    }
+    
+    .profile-name {
+        font-size: var(--text-2xl);
+    }
+    
+    .profile-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .goal-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    .goal-progress {
+        width: 100%;
+    }
+    
+    .goal-progress-bar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .exercise-type-label img {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+@media print {
+    .header,
+    .footer,
+    .form-actions,
+    .btn,
+    .history-controls,
+    .history-tabs {
+        display: none;
+    }
+    
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .card,
+    .workout-card,
+    .stat-card {
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+}

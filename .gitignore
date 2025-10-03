@@ -1,0 +1,151 @@
+# HealthCount .gitignore
+
+# =======================
+# 보안 - 절대 업로드 금지!
+# =======================
+
+# 데이터베이스 설정 (민감 정보 포함)
+api/config/Database.php
+
+# 환경 설정
+.env
+.env.local
+.env.production
+config.local.php
+
+# 환경 진단 도구 (배포 후 삭제용)
+check_environment.php
+test-db.php
+test-api.html
+test-frontend.html
+
+# =======================
+# 배포 관련
+# =======================
+
+# 배포 폴더 (로컬에서만 사용)
+*_deploy/
+healthcount_deploy/
+
+# 배포 스크립트 실행 결과
+deployment_log.txt
+
+# =======================
+# IDE & 에디터
+# =======================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains (PHPStorm, WebStorm 등)
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# =======================
+# OS 관련
+# =======================
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# =======================
+# 개발 도구
+# =======================
+
+# Node.js (프론트엔드 빌드 도구 사용 시)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Composer (PHP 의존성 관리 도구 사용 시)
+vendor/
+composer.lock
+
+# =======================
+# 로그 & 임시 파일
+# =======================
+
+# 로그 파일
+*.log
+logs/
+error_log
+
+# 임시 파일
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# 캐시
+cache/
+*.cache
+
+# =======================
+# 백업 파일
+# =======================
+
+*.bak
+*.backup
+*.old
+*_backup.*
+backup_*/
+
+# =======================
+# 업로드 파일 (사용자 업로드)
+# =======================
+
+# 프로필 이미지 등 (예시)
+uploads/
+user_uploads/
+
+# =======================
+# 데이터베이스
+# =======================
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# MySQL 덤프
+*.sql
+!sql/schema*.sql
+
+# =======================
+# 기타
+# =======================
+
+# 압축 파일
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# 실행 파일
+*.exe
+*.dll
+
+# 문서 임시 파일
+~$*
+

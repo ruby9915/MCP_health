@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthCount - 파워리프팅 및 근력 운동 기록 관리 시스템">
+    <meta name="keywords" content="파워리프팅, 근력운동, 헬스, 기록, 관리, 데드리프트, 스쿼트, 벤치프레스">
+    <title>HealthCount - 파워리프팅 기록 관리</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/branding/favicon-dark.jpg">
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/branding/healthcount-logo-dark.jpg" alt="HealthCount Logo" class="logo-img">
+                <span class="logo-text">HEALTHCOUNT</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">홈</a></li>
+                    <li><a href="pages/workout-input.html" class="nav-link">운동 기록</a></li>
+                    <li><a href="pages/history.html" class="nav-link">히스토리</a></li>
+                    <li><a href="pages/profile.html" class="nav-link">프로필</a></li>
+                </ul>
+                <a href="pages/register.html" class="btn btn-primary">시작하기</a>
+            </nav>
+            
+            <button class="nav-toggle" id="navToggle">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="assets/images/heroes/hero-powerlifting-main.png" alt="Powerlifting" class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    당신의 <span class="hero-title-highlight">한계</span>를<br>
+                    기록하라
+                </h1>
+                <p class="hero-subtitle">
+                    파워리프팅과 근력 운동의 모든 순간을 기록하고, 성장을 추적하며, 
+                    새로운 1RM을 향해 나아가세요. 진정한 강함은 기록에서 시작됩니다.
+                </p>
+                <div class="hero-cta">
+                    <a href="pages/workout-input.html" class="btn btn-primary btn-xl">
+                        <i class="fas fa-plus-circle"></i> 운동 기록하기
+                    </a>
+                    <a href="pages/history.html" class="btn btn-outline btn-xl">
+                        <i class="fas fa-chart-bar"></i> 통계 보기
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">이번 주 성과</h2>
+                    <p class="section-subtitle">당신의 노력이 만들어낸 숫자들</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="weeklyWorkouts">12</div>
+                        <div class="stat-label">총 운동 횟수</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="weeklyDuration">480</div>
+                        <div class="stat-label">총 운동 시간 (분)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="weeklyCalories">3,250</div>
+                        <div class="stat-label">소모 칼로리 (kcal)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="weeklyPR">3</div>
+                        <div class="stat-label">신기록 달성</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Workouts Section -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">최근 운동 기록</h2>
+                    <p class="section-subtitle">최근 완료한 세션들</p>
+                </div>
+                
+                <div class="workout-grid" id="recentWorkouts">
+                    <!-- 샘플 운동 카드 -->
+                    <div class="workout-card">
+                        <div class="workout-card-header">
+                            <h3 class="workout-card-title">
+                                <i class="fas fa-dumbbell"></i> 데드리프트
+                            </h3>
+                            <span class="workout-card-date">2024-10-01</span>
+                        </div>
+                        <div class="workout-card-stats">
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">180kg</div>
+                                <div class="workout-stat-label">최대 중량</div>
+                            </div>
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">45분</div>
+                                <div class="workout-stat-label">운동 시간</div>
+                            </div>
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">420</div>
+                                <div class="workout-stat-label">소모 칼로리</div>
+                            </div>
+                        </div>
+                        <div class="badge badge-gold">
+                            <i class="fas fa-trophy"></i> 신기록
+                        </div>
+                    </div>
+
+                    <div class="workout-card">
+                        <div class="workout-card-header">
+                            <h3 class="workout-card-title">
+                                <i class="fas fa-dumbbell"></i> 스쿼트
+                            </h3>
+                            <span class="workout-card-date">2024-09-30</span>
+                        </div>
+                        <div class="workout-card-stats">
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">160kg</div>
+                                <div class="workout-stat-label">최대 중량</div>
+                            </div>
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">50분</div>
+                                <div class="workout-stat-label">운동 시간</div>
+                            </div>
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">380</div>
+                                <div class="workout-stat-label">소모 칼로리</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workout-card">
+                        <div class="workout-card-header">
+                            <h3 class="workout-card-title">
+                                <i class="fas fa-dumbbell"></i> 벤치프레스
+                            </h3>
+                            <span class="workout-card-date">2024-09-29</span>
+                        </div>
+                        <div class="workout-card-stats">
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">120kg</div>
+                                <div class="workout-stat-label">최대 중량</div>
+                            </div>
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">40분</div>
+                                <div class="workout-stat-label">운동 시간</div>
+                            </div>
+                            <div class="workout-stat">
+                                <div class="workout-stat-value">320</div>
+                                <div class="workout-stat-label">소모 칼로리</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-xl">
+                    <a href="pages/history.html" class="btn btn-outline btn-lg">
+                        전체 기록 보기 <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section section-pattern">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">HealthCount의 특징</h2>
+                    <p class="section-subtitle">진정한 파워리프터를 위한 도구</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="card card-primary">
+                        <div class="card-body text-center">
+                            <div class="icon-circle">
+                                <img src="assets/images/icons/strength/icon-deadlift.jpg" alt="Deadlift">
+                            </div>
+                            <h4>Big 3 중심 기록</h4>
+                            <p>데드리프트, 스쿼트, 벤치프레스를 중심으로 한 체계적인 기록 관리</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="icon-circle">
+                                <img src="assets/images/icons/strength/icon-squat.jpg" alt="Squat">
+                            </div>
+                            <h4>1RM 추적</h4>
+                            <p>최대 중량 기록을 추적하고 성장 곡선을 시각화하세요</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="icon-circle">
+                                <img src="assets/images/icons/strength/icon-benchpress.jpg" alt="Bench Press">
+                            </div>
+                            <h4>성과 공유</h4>
+                            <p>신기록을 공유하고 동료 리프터들과 경쟁하세요</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section">
+            <div class="container text-center">
+                <h2 class="section-title mb-lg">지금 바로 시작하세요</h2>
+                <p class="section-subtitle mb-xl">
+                    회원가입 없이도 바로 운동 기록을 시작할 수 있습니다.<br>
+                    당신의 한계를 깨는 여정을 지금 시작하세요.
+                </p>
+                <div class="flex justify-center gap-lg">
+                    <a href="pages/register.html" class="btn btn-primary btn-xl">
+                        <i class="fas fa-user-plus"></i> 회원가입
+                    </a>
+                    <a href="pages/workout-input.html" class="btn btn-secondary btn-xl">
+                        <i class="fas fa-play"></i> 바로 시작
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HEALTHCOUNT</h3>
+                <p>파워리프터와 근력 운동인을 위한 최고의 운동 기록 플랫폼</p>
+                <div class="footer-social mt-lg">
+                    <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>서비스</h3>
+                <ul class="footer-links">
+                    <li><a href="pages/workout-input.html">운동 기록</a></li>
+                    <li><a href="pages/history.html">운동 히스토리</a></li>
+                    <li><a href="pages/profile.html">프로필 관리</a></li>
+                    <li><a href="#stats">통계 분석</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>정보</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#privacy">개인정보처리방침</a></li>
+                    <li><a href="#terms">이용약관</a></li>
+                    <li><a href="#contact">문의하기</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>리소스</h3>
+                <ul class="footer-links">
+                    <li><a href="#blog">블로그</a></li>
+                    <li><a href="#guide">운동 가이드</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#community">커뮤니티</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 HealthCount. All Rights Reserved. Made with 💪 for lifters.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="mainModal">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">제목</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 동적 콘텐츠 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">취소</button>
+                <button class="btn btn-primary" id="modalConfirm">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/pages/main.js"></script>
+    
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Header Scroll Effect
+        const header = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Modal Functions
+        function closeModal() {
+            document.getElementById('mainModal').classList.remove('active');
+        }
+        
+        function openModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('mainModal').classList.add('active');
+        }
+    </script>
+</body>
+</html>

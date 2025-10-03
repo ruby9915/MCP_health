@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="운동 히스토리 - HealthCount 파워리프팅">
+    <title>운동 히스토리 - HealthCount</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/images/branding/favicon-dark.jpg">
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="history-page">
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/branding/healthcount-logo-dark.jpg" alt="HealthCount Logo" class="logo-img">
+                <span class="logo-text">HEALTHCOUNT</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html" class="nav-link">홈</a></li>
+                    <li><a href="workout-input.html" class="nav-link">운동 기록</a></li>
+                    <li><a href="history.html" class="nav-link active">히스토리</a></li>
+                    <li><a href="profile.html" class="nav-link">프로필</a></li>
+                </ul>
+                <a href="register.html" class="btn btn-primary">시작하기</a>
+            </nav>
+            
+            <button class="nav-toggle" id="navToggle">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="history-container">
+        <div class="page-header">
+            <h1 class="page-title">운동 히스토리</h1>
+            <p class="page-subtitle">당신의 성장을 확인하세요</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="history-controls">
+            <div class="history-controls-row">
+                <div class="filter-group">
+                    <label class="filter-label">기간</label>
+                    <input type="month" id="monthFilter" class="form-input" value="2024-10">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">운동 종류</label>
+                    <select id="exerciseFilter" class="form-select">
+                        <option value="">전체</option>
+                        <option value="deadlift">데드리프트</option>
+                        <option value="squat">스쿼트</option>
+                        <option value="benchpress">벤치프레스</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">정렬</label>
+                    <select id="sortFilter" class="form-select">
+                        <option value="date_desc">날짜 (최신순)</option>
+                        <option value="date_asc">날짜 (오래된순)</option>
+                        <option value="weight_desc">중량 (높은순)</option>
+                        <option value="weight_asc">중량 (낮은순)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-primary w-full" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> 필터 적용
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="history-tabs">
+            <button class="history-tab active" onclick="switchTab('list')">
+                <i class="fas fa-list"></i> 목록
+            </button>
+            <button class="history-tab" onclick="switchTab('stats')">
+                <i class="fas fa-chart-bar"></i> 통계
+            </button>
+            <button class="history-tab" onclick="switchTab('progress')">
+                <i class="fas fa-chart-line"></i> 진행상황
+            </button>
+        </div>
+
+        <!-- List View -->
+        <div id="listView" class="tab-content">
+            <div class="workout-list-header">
+                <h2 class="workout-list-title">운동 기록</h2>
+                <span class="workout-list-count">총 <span id="totalCount">24</span>개</span>
+            </div>
+
+            <div class="workout-grid" id="workoutList">
+                <!-- 샘플 데이터 -->
+                <div class="workout-card">
+                    <div class="workout-card-header">
+                        <h3 class="workout-card-title">
+                            <i class="fas fa-dumbbell"></i> 데드리프트
+                        </h3>
+                        <span class="workout-card-date">2024-10-02</span>
+                    </div>
+                    <div class="workout-card-stats">
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">185kg</div>
+                            <div class="workout-stat-label">최대 중량</div>
+                        </div>
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">5 × 5</div>
+                            <div class="workout-stat-label">세트 × 렙</div>
+                        </div>
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">50분</div>
+                            <div class="workout-stat-label">운동 시간</div>
+                        </div>
+                    </div>
+                    <div class="mb-md">
+                        <span class="badge badge-gold">
+                            <i class="fas fa-trophy"></i> 신기록
+                        </span>
+                        <span class="badge badge-secondary">고강도</span>
+                    </div>
+                    <div class="flex gap-sm">
+                        <button class="btn btn-sm btn-secondary flex-1" onclick="editWorkout(1)">
+                            <i class="fas fa-edit"></i> 수정
+                        </button>
+                        <button class="btn btn-sm btn-ghost" onclick="deleteWorkout(1)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="workout-card-header">
+                        <h3 class="workout-card-title">
+                            <i class="fas fa-dumbbell"></i> 스쿼트
+                        </h3>
+                        <span class="workout-card-date">2024-10-01</span>
+                    </div>
+                    <div class="workout-card-stats">
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">160kg</div>
+                            <div class="workout-stat-label">최대 중량</div>
+                        </div>
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">4 × 8</div>
+                            <div class="workout-stat-label">세트 × 렙</div>
+                        </div>
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">45분</div>
+                            <div class="workout-stat-label">운동 시간</div>
+                        </div>
+                    </div>
+                    <div class="mb-md">
+                        <span class="badge badge-primary">보통 강도</span>
+                    </div>
+                    <div class="flex gap-sm">
+                        <button class="btn btn-sm btn-secondary flex-1" onclick="editWorkout(2)">
+                            <i class="fas fa-edit"></i> 수정
+                        </button>
+                        <button class="btn btn-sm btn-ghost" onclick="deleteWorkout(2)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="workout-card-header">
+                        <h3 class="workout-card-title">
+                            <i class="fas fa-dumbbell"></i> 벤치프레스
+                        </h3>
+                        <span class="workout-card-date">2024-09-30</span>
+                    </div>
+                    <div class="workout-card-stats">
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">125kg</div>
+                            <div class="workout-stat-label">최대 중량</div>
+                        </div>
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">5 × 5</div>
+                            <div class="workout-stat-label">세트 × 렙</div>
+                        </div>
+                        <div class="workout-stat">
+                            <div class="workout-stat-value">40분</div>
+                            <div class="workout-stat-label">운동 시간</div>
+                        </div>
+                    </div>
+                    <div class="mb-md">
+                        <span class="badge badge-success">컨디션 좋음</span>
+                    </div>
+                    <div class="flex gap-sm">
+                        <button class="btn btn-sm btn-secondary flex-1" onclick="editWorkout(3)">
+                            <i class="fas fa-edit"></i> 수정
+                        </button>
+                        <button class="btn btn-sm btn-ghost" onclick="deleteWorkout(3)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats View -->
+        <div id="statsView" class="tab-content" style="display: none;">
+            <div class="statistics-panel">
+                <h2 class="section-title">월간 통계</h2>
+                
+                <div class="stats-grid mb-2xl">
+                    <div class="stat-card">
+                        <div class="stat-value">32</div>
+                        <div class="stat-label">총 운동 횟수</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">1,480</div>
+                        <div class="stat-label">총 운동 시간 (분)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">52,800</div>
+                        <div class="stat-label">총 볼륨 (kg)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">신기록 달성</div>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h3 class="chart-card-title">운동 종류별 분포</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="exerciseTypeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="chart-card-title">주간 운동 빈도</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="weeklyFrequencyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress View -->
+        <div id="progressView" class="tab-content" style="display: none;">
+            <div class="statistics-panel">
+                <h2 class="section-title">중량 진행 상황</h2>
+                
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+                <div class="mt-2xl">
+                    <h3 class="section-title text-xl">개인 기록 (PR)</h3>
+                    <div class="workout-grid">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h4 class="text-primary mb-md">데드리프트</h4>
+                                <div class="stat-value">185kg</div>
+                                <p class="text-muted mt-sm">2024-10-02 달성</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h4 class="text-primary mb-md">스쿼트</h4>
+                                <div class="stat-value">165kg</div>
+                                <p class="text-muted mt-sm">2024-09-28 달성</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h4 class="text-primary mb-md">벤치프레스</h4>
+                                <div class="stat-value">125kg</div>
+                                <p class="text-muted mt-sm">2024-09-30 달성</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HEALTHCOUNT</h3>
+                <p>파워리프터와 근력 운동인을 위한 최고의 운동 기록 플랫폼</p>
+            </div>
+            <div class="footer-section">
+                <h3>서비스</h3>
+                <ul class="footer-links">
+                    <li><a href="workout-input.html">운동 기록</a></li>
+                    <li><a href="history.html">운동 히스토리</a></li>
+                    <li><a href="profile.html">프로필 관리</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 HealthCount. All Rights Reserved. Made with 💪 for lifters.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script>
+        // 모바일 네비게이션
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // 헤더 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 탭 전환
+        function switchTab(tabName) {
+            // 탭 버튼 활성화
+            document.querySelectorAll('.history-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // 탭 내용 표시
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(tabName + 'View').style.display = 'block';
+
+            // 차트가 있는 탭이면 차트 초기화
+            if (tabName === 'stats') {
+                initStatsCharts();
+            } else if (tabName === 'progress') {
+                initProgressChart();
+            }
+        }
+
+        // 필터 적용
+        function applyFilters() {
+            const month = document.getElementById('monthFilter').value;
+            const exercise = document.getElementById('exerciseFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            console.log('Filters:', { month, exercise, sort });
+            // TODO: API 호출 및 목록 업데이트
+            alert('필터가 적용되었습니다!');
+        }
+
+        // 운동 수정
+        function editWorkout(id) {
+            alert(`운동 #${id} 수정 기능 (개발 예정)`);
+        }
+
+        // 운동 삭제
+        function deleteWorkout(id) {
+            if (confirm('이 운동 기록을 삭제하시겠습니까?')) {
+                console.log(`Delete workout #${id}`);
+                alert('삭제되었습니다.');
+            }
+        }
+
+        // 통계 차트 초기화
+        function initStatsCharts() {
+            // 운동 종류별 분포 (파이 차트)
+            const ctx1 = document.getElementById('exerciseTypeChart');
+            if (ctx1 && !ctx1.chart) {
+                ctx1.chart = new Chart(ctx1, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['데드리프트', '스쿼트', '벤치프레스'],
+                        datasets: [{
+                            data: [12, 10, 10],
+                            backgroundColor: ['#dc2626', '#fbbf24', '#9ca3af']
+                        }]
+                    }
+                });
+            }
+
+            // 주간 빈도 (바 차트)
+            const ctx2 = document.getElementById('weeklyFrequencyChart');
+            if (ctx2 && !ctx2.chart) {
+                ctx2.chart = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['1주', '2주', '3주', '4주'],
+                        datasets: [{
+                            label: '운동 횟수',
+                            data: [8, 7, 9, 8],
+                            backgroundColor: '#dc2626'
+                        }]
+                    }
+                });
+            }
+        }
+
+        // 진행상황 차트 초기화
+        function initProgressChart() {
+            const ctx = document.getElementById('progressChart');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월'],
+                        datasets: [
+                            {
+                                label: '데드리프트',
+                                data: [150, 155, 160, 165, 170, 172, 175, 178, 180, 185],
+                                borderColor: '#dc2626',
+                                tension: 0.4
+                            },
+                            {
+                                label: '스쿼트',
+                                data: [130, 135, 140, 145, 148, 150, 155, 158, 160, 165],
+                                borderColor: '#fbbf24',
+                                tension: 0.4
+                            },
+                            {
+                                label: '벤치프레스',
+                                data: [100, 105, 107, 110, 112, 115, 118, 120, 122, 125],
+                                borderColor: '#9ca3af',
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: '#ffffff' }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                grid: { color: '#27272a' },
+                                ticks: { color: '#9ca3af' }
+                            },
+                            x: {
+                                grid: { color: '#27272a' },
+                                ticks: { color: '#9ca3af' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

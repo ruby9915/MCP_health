@@ -1,0 +1,26 @@
+# HealthCount API - URL Rewriting (닷홈 호환)
+
+# RewriteEngine 활성화 (mod_rewrite 모듈 필요)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # API 요청을 index.php로 라우팅
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# CORS 헤더 설정
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# DirectoryIndex 설정
+DirectoryIndex index.php
+
+# 디렉토리 목록 비활성화
+Options -Indexes
+
+

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="프로필 - HealthCount 파워리프팅">
+    <title>프로필 - HealthCount</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/images/branding/favicon-dark.jpg">
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="profile-page">
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/branding/healthcount-logo-dark.jpg" alt="HealthCount Logo" class="logo-img">
+                <span class="logo-text">HEALTHCOUNT</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html" class="nav-link">홈</a></li>
+                    <li><a href="workout-input.html" class="nav-link">운동 기록</a></li>
+                    <li><a href="history.html" class="nav-link">히스토리</a></li>
+                    <li><a href="profile.html" class="nav-link active">프로필</a></li>
+                </ul>
+                <a href="register.html" class="btn btn-primary">시작하기</a>
+            </nav>
+            
+            <button class="nav-toggle" id="navToggle">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="profile-container">
+        <!-- Profile Header -->
+        <section class="profile-header-section">
+            <div class="profile-avatar">
+                <i class="fas fa-user-ninja"></i>
+            </div>
+            <h1 class="profile-name">김파워리프터</h1>
+            <p class="profile-email">powerlifter@healthcount.com</p>
+            <p class="text-muted">회원 가입일: 2024년 1월 15일</p>
+
+            <div class="profile-stats-grid">
+                <div class="profile-stat">
+                    <div class="profile-stat-value">156</div>
+                    <div class="profile-stat-label">총 운동 횟수</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">7,200</div>
+                    <div class="profile-stat-label">총 운동 시간 (분)</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">15</div>
+                    <div class="profile-stat-label">신기록 달성</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">289</div>
+                    <div class="profile-stat-label">연속 운동 일수</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Records -->
+        <section class="profile-section">
+            <h2 class="profile-section-title">
+                <i class="fas fa-trophy"></i> 개인 기록 (PR)
+            </h2>
+            <div class="stats-grid">
+                <div class="card card-primary">
+                    <div class="card-body text-center">
+                        <div class="icon-circle mb-md">
+                            <img src="../assets/images/icons/strength/icon-deadlift.jpg" alt="데드리프트">
+                        </div>
+                        <h3>데드리프트</h3>
+                        <div class="stat-value text-gold">185kg</div>
+                        <p class="text-muted mt-sm">2024-10-02</p>
+                        <div class="progress mt-md">
+                            <div class="progress-bar" style="width: 92%;"></div>
+                        </div>
+                        <p class="text-sm text-muted mt-sm">목표까지 15kg</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="icon-circle mb-md">
+                            <img src="../assets/images/icons/strength/icon-squat.jpg" alt="스쿼트">
+                        </div>
+                        <h3>스쿼트</h3>
+                        <div class="stat-value text-gold">165kg</div>
+                        <p class="text-muted mt-sm">2024-09-28</p>
+                        <div class="progress mt-md">
+                            <div class="progress-bar" style="width: 88%;"></div>
+                        </div>
+                        <p class="text-sm text-muted mt-sm">목표까지 20kg</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="icon-circle mb-md">
+                            <img src="../assets/images/icons/strength/icon-benchpress.jpg" alt="벤치프레스">
+                        </div>
+                        <h3>벤치프레스</h3>
+                        <div class="stat-value text-gold">125kg</div>
+                        <p class="text-muted mt-sm">2024-09-30</p>
+                        <div class="progress mt-md">
+                            <div class="progress-bar" style="width: 83%;"></div>
+                        </div>
+                        <p class="text-sm text-muted mt-sm">목표까지 25kg</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals -->
+        <section class="profile-section">
+            <div class="flex justify-between items-center mb-lg">
+                <h2 class="profile-section-title mb-0">
+                    <i class="fas fa-bullseye"></i> 목표
+                </h2>
+                <button class="btn btn-sm btn-primary" onclick="addGoal()">
+                    <i class="fas fa-plus"></i> 목표 추가
+                </button>
+            </div>
+
+            <div class="goals-list">
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>주간 운동 횟수</h4>
+                        <p>주 5회 운동 (현재: 4회)</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">80%</div>
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>데드리프트 목표</h4>
+                        <p>200kg 달성 (현재: 185kg)</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">92%</div>
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>월간 운동 시간</h4>
+                        <p>1,200분 목표 (현재: 980분)</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">82%</div>
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: 82%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account Settings -->
+        <section class="profile-section">
+            <h2 class="profile-section-title">
+                <i class="fas fa-cog"></i> 계정 설정
+            </h2>
+
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="username" class="form-label">사용자명</label>
+                    <input type="text" id="username" class="form-input" value="김파워리프터">
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">이메일</label>
+                    <input type="email" id="email" class="form-input" value="powerlifter@healthcount.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio" class="form-label">소개</label>
+                    <textarea id="bio" class="form-textarea" rows="3" placeholder="자기소개를 입력하세요...">데드리프트를 사랑하는 파워리프터입니다. 목표는 200kg 달성!</textarea>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3 class="text-xl mb-md">비밀번호 변경</h3>
+                
+                <div class="form-group">
+                    <label for="currentPassword" class="form-label">현재 비밀번호</label>
+                    <input type="password" id="currentPassword" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword" class="form-label">새 비밀번호</label>
+                    <input type="password" id="newPassword" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmNewPassword" class="form-label">새 비밀번호 확인</label>
+                    <input type="password" id="confirmNewPassword" class="form-input">
+                </div>
+
+                <div class="flex gap-md">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> 변경사항 저장
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetProfileForm()">
+                        <i class="fas fa-undo"></i> 취소
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="profile-section">
+            <h2 class="profile-section-title text-danger">
+                <i class="fas fa-exclamation-triangle"></i> 위험 구역
+            </h2>
+            
+            <div class="alert alert-warning">
+                <strong>주의:</strong> 아래 작업은 되돌릴 수 없습니다.
+            </div>
+
+            <div class="flex gap-md mt-lg">
+                <button class="btn btn-outline" onclick="exportData()">
+                    <i class="fas fa-download"></i> 데이터 내보내기
+                </button>
+                <button class="btn btn-ghost text-danger" onclick="deleteAccount()">
+                    <i class="fas fa-trash"></i> 계정 삭제
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HEALTHCOUNT</h3>
+                <p>파워리프터와 근력 운동인을 위한 최고의 운동 기록 플랫폼</p>
+            </div>
+            <div class="footer-section">
+                <h3>서비스</h3>
+                <ul class="footer-links">
+                    <li><a href="workout-input.html">운동 기록</a></li>
+                    <li><a href="history.html">운동 히스토리</a></li>
+                    <li><a href="profile.html">프로필 관리</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 HealthCount. All Rights Reserved. Made with 💪 for lifters.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script>
+        // 모바일 네비게이션
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // 헤더 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 목표 추가
+        function addGoal() {
+            alert('목표 추가 기능 (개발 예정)');
+        }
+
+        // 프로필 폼 초기화
+        function resetProfileForm() {
+            if (confirm('변경사항을 취소하시겠습니까?')) {
+                document.getElementById('profileForm').reset();
+            }
+        }
+
+        // 프로필 저장
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            if (newPassword && newPassword !== confirmPassword) {
+                alert('새 비밀번호가 일치하지 않습니다.');
+                return;
+            }
+            
+            console.log('Profile updated');
+            alert('프로필이 업데이트되었습니다! 💪');
+        });
+
+        // 데이터 내보내기
+        function exportData() {
+            if (confirm('모든 운동 데이터를 CSV 파일로 내보내시겠습니까?')) {
+                alert('데이터 내보내기 기능 (개발 예정)');
+            }
+        }
+
+        // 계정 삭제
+        function deleteAccount() {
+            const confirmation = prompt('정말로 계정을 삭제하시겠습니까? 삭제하려면 "DELETE"를 입력하세요.');
+            if (confirmation === 'DELETE') {
+                alert('계정 삭제 기능 (개발 예정)');
+            }
+        }
+    </script>
+</body>
+</html>

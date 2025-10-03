@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="운동 기록 입력 - HealthCount 파워리프팅">
+    <title>운동 기록 - HealthCount</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/images/branding/favicon-dark.jpg">
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="workout-input-page">
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/branding/healthcount-logo-dark.jpg" alt="HealthCount Logo" class="logo-img">
+                <span class="logo-text">HEALTHCOUNT</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html" class="nav-link">홈</a></li>
+                    <li><a href="workout-input.html" class="nav-link active">운동 기록</a></li>
+                    <li><a href="history.html" class="nav-link">히스토리</a></li>
+                    <li><a href="profile.html" class="nav-link">프로필</a></li>
+                </ul>
+                <a href="register.html" class="btn btn-primary">시작하기</a>
+            </nav>
+            
+            <button class="nav-toggle" id="navToggle">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="workout-input-container">
+        <div class="page-header">
+            <h1 class="page-title">운동 기록</h1>
+            <p class="page-subtitle">오늘의 한계를 기록하세요</p>
+        </div>
+
+        <div class="workout-form-card">
+            <form id="workoutForm">
+                <!-- 운동 종류 선택 -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-dumbbell"></i> Big 3 선택
+                    </h3>
+                    <div class="exercise-type-grid">
+                        <div class="exercise-type-option">
+                            <input type="radio" id="deadlift" name="exercise_type" value="deadlift" required>
+                            <label for="deadlift" class="exercise-type-label">
+                                <img src="../assets/images/icons/strength/icon-deadlift.jpg" alt="데드리프트">
+                                <span>데드리프트</span>
+                            </label>
+                        </div>
+                        <div class="exercise-type-option">
+                            <input type="radio" id="squat" name="exercise_type" value="squat">
+                            <label for="squat" class="exercise-type-label">
+                                <img src="../assets/images/icons/strength/icon-squat.jpg" alt="스쿼트">
+                                <span>스쿼트</span>
+                            </label>
+                        </div>
+                        <div class="exercise-type-option">
+                            <input type="radio" id="benchpress" name="exercise_type" value="benchpress">
+                            <label for="benchpress" class="exercise-type-label">
+                                <img src="../assets/images/icons/strength/icon-benchpress.jpg" alt="벤치프레스">
+                                <span>벤치프레스</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 기본 정보 -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-info-circle"></i> 기본 정보
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workout_date" class="form-label">운동 날짜</label>
+                            <input type="date" id="workout_date" name="workout_date" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exercise_name" class="form-label">운동명 (선택)</label>
+                            <input type="text" id="exercise_name" name="exercise_name" class="form-input" placeholder="예: 컨벤셔널 데드리프트">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 중량 및 세트 -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-weight-hanging"></i> 중량 & 세트
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="max_weight" class="form-label">최대 중량 (kg)</label>
+                            <input type="number" id="max_weight" name="max_weight" class="form-input" placeholder="180" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sets" class="form-label">세트 수</label>
+                            <input type="number" id="sets" name="sets" class="form-input" placeholder="5" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reps" class="form-label">반복 횟수 (평균)</label>
+                            <input type="number" id="reps" name="reps" class="form-input" placeholder="5" min="1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 운동 상세 -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-chart-line"></i> 운동 상세
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration" class="form-label">운동 시간 (분)</label>
+                            <input type="number" id="duration" name="duration_minutes" class="form-input" placeholder="45" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="intensity" class="form-label">강도</label>
+                            <select id="intensity" name="intensity" class="form-select" required>
+                                <option value="">선택하세요</option>
+                                <option value="low">낮음 (워밍업)</option>
+                                <option value="medium">보통 (일반 훈련)</option>
+                                <option value="high">높음 (1RM 도전)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="calories" class="form-label">소모 칼로리 (선택)</label>
+                            <input type="number" id="calories" name="calories_burned" class="form-input" placeholder="420" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 컨디션 -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-heart"></i> 컨디션
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mood" class="form-label">운동 후 기분</label>
+                            <select id="mood" name="mood" class="form-select">
+                                <option value="">선택하세요</option>
+                                <option value="great">최고 😁</option>
+                                <option value="good">좋음 😊</option>
+                                <option value="okay">보통 😐</option>
+                                <option value="tired">피곤 😫</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <input type="checkbox" id="is_pr" name="is_pr" class="form-check-input">
+                                <span>신기록 달성! 🏆</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 메모 -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-sticky-note"></i> 메모
+                    </h3>
+                    <div class="form-group">
+                        <textarea 
+                            id="notes" 
+                            name="notes" 
+                            class="form-textarea" 
+                            rows="4" 
+                            placeholder="운동에 대한 메모를 남겨보세요...&#10;예) 오늘 컨디션이 좋아서 평소보다 중량을 더 올렸음. 폼이 안정적이었고 마지막 세트까지 집중력 유지."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- 제출 버튼 -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary btn-lg" onclick="resetForm()">
+                        <i class="fas fa-redo"></i> 초기화
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-save"></i> 기록 저장
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="section mt-2xl">
+            <h2 class="section-title">이번 주 요약</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="weeklyWorkouts">8</div>
+                    <div class="stat-label">총 운동 횟수</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="weeklyVolume">15,400</div>
+                    <div class="stat-label">총 볼륨 (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="weeklyTime">360</div>
+                    <div class="stat-label">총 운동 시간 (분)</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HEALTHCOUNT</h3>
+                <p>파워리프터와 근력 운동인을 위한 최고의 운동 기록 플랫폼</p>
+            </div>
+            <div class="footer-section">
+                <h3>서비스</h3>
+                <ul class="footer-links">
+                    <li><a href="workout-input.html">운동 기록</a></li>
+                    <li><a href="history.html">운동 히스토리</a></li>
+                    <li><a href="profile.html">프로필 관리</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 HealthCount. All Rights Reserved. Made with 💪 for lifters.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/validation.js"></script>
+    <script>
+        // 오늘 날짜 기본값 설정
+        document.getElementById('workout_date').valueAsDate = new Date();
+
+        // 모바일 네비게이션
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // 헤더 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 폼 초기화
+        function resetForm() {
+            if (confirm('입력한 내용을 모두 지우시겠습니까?')) {
+                document.getElementById('workoutForm').reset();
+                document.getElementById('workout_date').valueAsDate = new Date();
+            }
+        }
+
+        // 폼 제출
+        document.getElementById('workoutForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // 운동 종류 확인
+            if (!data.exercise_type) {
+                alert('운동 종류를 선택해주세요.');
+                return;
+            }
+            
+            // 운동명이 비어있으면 기본값 설정
+            if (!data.exercise_name) {
+                const exerciseNames = {
+                    'deadlift': '데드리프트',
+                    'squat': '스쿼트',
+                    'benchpress': '벤치프레스'
+                };
+                data.exercise_name = exerciseNames[data.exercise_type];
+            }
+            
+            try {
+                console.log('운동 기록 데이터:', data);
+                
+                // TODO: API 호출
+                // const response = await API.workout.create(data);
+                
+                alert('운동 기록이 저장되었습니다! 💪');
+                
+                // 히스토리 페이지로 이동
+                if (confirm('히스토리 페이지로 이동하시겠습니까?')) {
+                    window.location.href = 'history.html';
+                } else {
+                    this.reset();
+                    document.getElementById('workout_date').valueAsDate = new Date();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('저장 중 오류가 발생했습니다.');
+            }
+        });
+    </script>
+</body>
+</html>

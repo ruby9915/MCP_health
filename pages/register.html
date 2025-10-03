@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthCount 회원가입 - 파워리프팅 기록 관리 시작하기">
+    <title>회원가입 - HealthCount</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/images/branding/favicon-dark.jpg">
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body class="register-page">
+    <!-- Register Container -->
+    <div class="register-container">
+        <div class="register-header">
+            <a href="../index.html" class="logo mb-lg">
+                <img src="../assets/images/branding/healthcount-logo-dark.jpg" alt="HealthCount" style="height: 50px;">
+            </a>
+            <h1>회원가입</h1>
+            <p>당신의 한계를 기록하고 깨뜨리세요</p>
+        </div>
+
+        <form id="registerForm" class="register-form">
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    <i class="fas fa-user"></i> 사용자명
+                </label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    class="form-input" 
+                    placeholder="사용자명" 
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    <i class="fas fa-envelope"></i> 이메일
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input" 
+                    placeholder="email@example.com" 
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock"></i> 비밀번호
+                </label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    class="form-input" 
+                    placeholder="최소 8자 이상" 
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">
+                    <i class="fas fa-lock"></i> 비밀번호 확인
+                </label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    class="form-input" 
+                    placeholder="비밀번호 재입력" 
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="form-check">
+                <input type="checkbox" id="agreeTerms" name="agreeTerms" class="form-check-input" required>
+                <label for="agreeTerms" class="form-check-label">
+                    이용약관 및 개인정보처리방침에 동의합니다
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+                <i class="fas fa-dumbbell"></i> 시작하기
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <p>이미 계정이 있으신가요? <a href="../index.html">로그인하기</a></p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/validation.js"></script>
+    <script>
+        // 폼 제출 처리
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // 비밀번호 확인
+            if (data.password !== data.confirmPassword) {
+                alert('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+            
+            // 약관 동의 확인
+            if (!data.agreeTerms) {
+                alert('이용약관에 동의해주세요.');
+                return;
+            }
+            
+            try {
+                console.log('회원가입 데이터:', data);
+                alert('회원가입이 완료되었습니다!');
+                window.location.href = '../index.html';
+            } catch (error) {
+                console.error('Registration error:', error);
+                alert('회원가입 중 오류가 발생했습니다.');
+            }
+        });
+    </script>
+</body>
+</html>

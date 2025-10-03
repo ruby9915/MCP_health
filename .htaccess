@@ -1,0 +1,38 @@
+# HealthCount - Main .htaccess
+
+# 캐싱 설정
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # 이미지
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    
+    # CSS & JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # 폰트
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# Gzip 압축
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+</IfModule>
+
+# 보안 헤더
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP 설정 (닷홈 호환 - ini_set으로 처리하거나 php.ini 사용)
+# php_value는 닷홈에서 지원하지 않을 수 있음
+# 대신 api/index.php에서 ini_set으로 설정
+
+
